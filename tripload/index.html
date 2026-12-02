@@ -205,6 +205,7 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--mut)}
 .diag pre{white-space:pre-wrap;word-break:break-all;font-size:12px;background:var(--soft);padding:10px;border-radius:10px;max-height:40vh;overflow:auto}
 .map .sch-lb{position:absolute;font:700 11px/18px 'Noto Sans KR',sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;border-radius:5px;background:var(--card);opacity:.88;pointer-events:none}
 #hotelBig{margin-top:8px;font-size:15px}
+.webban{display:block;background:var(--coral);color:#fff;font-weight:800;text-decoration:none;border-radius:14px;padding:14px 16px;margin:0 0 12px;font-size:15px}
 
 </style>
 </head>
@@ -1666,6 +1667,14 @@ $('#btnSettings').addEventListener('click', async () => { $('#diagTxt').textCont
 $('#diagCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#diagTxt').textContent); toast('복사했어요. 대화창에 붙여 넣어 주세요'); } catch (e) { toast('복사가 막혀 있어요. 화면을 캡처해 주세요'); } });
 // ---------- 시작 ----------
 try { $('#boot').remove(); } catch (e) {}
+// 바탕 지도가 막힌 화면(Claude 앱 안 등)이면 전체 기능 웹 주소로 안내
+const WEB_URL = 'https://weekend-outing-ebon.vercel.app/tripload/';
+probeTiles().then(i => {
+  if (i >= 0 || location.href.startsWith(WEB_URL)) return;
+  const d = document.createElement('a'); d.className = 'webban'; d.href = WEB_URL; d.target = '_blank'; d.rel = 'noopener';
+  d.textContent = '바탕 지도·날씨까지 보려면 여기를 눌러 웹 주소로 여세요 ›';
+  $('#main').prepend(d);
+});
 if (![400, 800, 1200, 2000].includes(S.radius)) S.radius = 800;
 syncFoodCtl();
 renderPlan();
