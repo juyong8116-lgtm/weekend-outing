@@ -4,3 +4,4 @@
 
 - index.html: 앱 전체
 - manifest.webmanifest, sw.js, icon-*.png: 홈 화면 설치·오프라인용
+- tripload/index.html: 트립로드 해외여행 가이드 앱 (주소 끝에 /tripload/)
